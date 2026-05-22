@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSS Animation Exercises</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── ROOT TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bg:        #0b0c10;
+      --surface:   #13151c;
+      --border:    #1e2130;
+      --accent:    #00e5ff;
+      --accent2:   #ff3d6e;
+      --accent3:   #ffe03d;
+      --txt:       #e8eaf0;
+      --txt-dim:   #5a6070;
+      --radius:    12px;
+      --mono:      'JetBrains Mono', monospace;
+      --sans:      'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--txt);
+      font-family: var(--sans);
+      min-height: 100vh;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── PAGE HEADER ─────────────────────────────────────────── */
+    .page-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .page-header h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-header p {
+      margin-top: 10px;
+      color: var(--txt-dim);
+      font-family: var(--mono);
+      font-size: .85rem;
+      letter-spacing: .04em;
+    }
+
+    /* ── SECTION WRAPPER ─────────────────────────────────────── */
+    .section {
+      max-width: 780px;
+      margin: 0 auto 56px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.02);
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: .7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .badge-b { background: rgba(0,229,255,.15); color: var(--accent); }
+    .badge-c { background: rgba(255,61,110,.15); color: var(--accent2); }
+    .badge-d { background: rgba(255,224,61,.12); color: var(--accent3); }
+
+    .section-head h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .section-body {
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+
+    /* ════════════════════════════════════════════════════════════
+       EXERCISE B — LOADING SPINNER
+    ═══════════════════════════════════════════════════════════ */
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 5px solid rgba(0,229,255,.15);
+      border-top-color: var(--accent);
+      border-right-color: var(--accent);
+      animation-name: rotate;
+      animation-duration: .9s;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
+
+    .spinner-label {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--txt-dim);
+      letter-spacing: .08em;
+    }
+
+
+    /* ════════════════════════════════════════════════════════════
+       EXERCISE C — ANIMATED CARD
+    ═══════════════════════════════════════════════════════════ */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .card-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .card-viewport {
+      width: 100%;
+      max-width: 340px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .animated-card {
+      width: 100%;
+      background: linear-gradient(135deg, #1a1d2e, #12151f);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent2);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      opacity: 0;
+    }
+    .animated-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 6px;
+    }
+    .animated-card p {
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--txt-dim);
+      line-height: 1.6;
+    }
+
+    /* class added / removed by JS */
+    .animated-card.play-forward {
+      animation-name: slideIn;
+      animation-duration: .6s;
+      animation-fill-mode: forwards;
+      animation-timing-function: cubic-bezier(.22,1,.36,1);
+    }
+    .animated-card.play-reverse {
+      animation-name: slideIn;
+      animation-duration: .5s;
+      animation-fill-mode: forwards;
+      animation-direction: reverse;
+      animation-timing-function: cubic-bezier(.22,1,.36,1);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+    .btn:active { transform: scale(.96); }
+    .btn:disabled { opacity: .35; cursor: default; }
+
+    .btn-primary  { background: var(--accent2); color: #0b0c10; }
+    .btn-ghost    { background: transparent; color: var(--accent2); border: 1px solid var(--accent2); }
+    .btn-green    { background: #1bffaa; color: #0b0c10; }
+    .btn-ghost-g  { background: transparent; color: #1bffaa; border: 1px solid #1bffaa; }
+    .btn-yellow   { background: var(--accent3); color: #0b0c10; }
+    .btn-ghost-y  { background: transparent; color: var(--accent3); border: 1px solid var(--accent3); }
+
+    .console-log {
+      width: 100%;
+      max-width: 340px;
+      background: #0e1018;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: #1bffaa;
+      min-height: 44px;
+    }
+    .console-log span { color: var(--txt-dim); }
+
+
+    /* ════════════════════════════════════════════════════════════
+       EXERCISE D — SEQUENCE OF ANIMATIONS
+    ═══════════════════════════════════════════════════════════ */
+    @keyframes boxPop {
+      0%   { opacity: 0; transform: translateY(40px) scale(.85); }
+      60%  { transform: translateY(-8px) scale(1.04); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .boxes-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .boxes-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      opacity: 0;
+      border: 2px solid transparent;
+    }
+
+    .box-1 { background: rgba(0,229,255,.08);   border-color: var(--accent); }
+    .box-2 { background: rgba(255,61,110,.08);  border-color: var(--accent2); }
+    .box-3 { background: rgba(255,224,61,.07);  border-color: var(--accent3); }
+
+    /* animation classes added by JS */
+    .box-1.animate {
+      animation: boxPop .55s cubic-bezier(.34,1.56,.64,1) 0s   forwards;
+    }
+    .box-2.animate {
+      animation: boxPop .55s cubic-bezier(.34,1.56,.64,1) .3s  forwards;
+    }
+    .box-3.animate {
+      animation: boxPop .55s cubic-bezier(.34,1.56,.64,1) .6s  forwards;
+    }
+
+    .seq-status {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--txt-dim);
+      letter-spacing: .06em;
+    }
+    .seq-status.done { color: #1bffaa; }
+
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 520px) {
+      .section-body { padding: 28px 18px; }
+      .section-head { padding: 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>CSS Animation Exercises</h1>
+    <p>// exercises B · C · D — @keyframes &amp; JavaScript control</p>
+  </header>
+
+
+  <!-- ══ EXERCISE B ══ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="badge badge-b">Exercise B</span>
+      <h2>@keyframes — Loading Spinner</h2>
+    </div>
+    <div class="section-body">
+      <div class="spinner"></div>
+      <p class="spinner-label">animation-iteration-count: infinite &nbsp;|&nbsp; timing: linear</p>
+    </div>
+  </section>
+
+
+  <!-- ══ EXERCISE C ══ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="badge badge-c">Exercise C</span>
+      <h2>JavaScript Control — Animated Card</h2>
+    </div>
+    <div class="section-body">
+      <div class="card-stage">
+
+        <div class="card-viewport">
+          <div class="animated-card" id="animCard">
+            <h3>✦ Animated Card</h3>
+            <p>Triggered by JS class injection.<br>Listen for <code>animationend</code> in console.</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnForward">▶ Slide In</button>
+          <button class="btn btn-ghost"   id="btnReverse">◀ Slide Out</button>
+        </div>
+
+        <div class="console-log" id="consoleLog">
+          <span>// console output will appear here</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ EXERCISE D ══ -->
+  <section class="section">
+    <div class="section-head">
+      <span class="badge badge-d">Exercise D</span>
+      <h2>Challenge — Sequence of Animations</h2>
+    </div>
+    <div class="section-body">
+      <div class="boxes-stage">
+
+        <div class="boxes-row">
+          <div class="box box-1" id="box1">①</div>
+          <div class="box box-2" id="box2">②</div>
+          <div class="box box-3" id="box3">③</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-yellow"  id="btnStart">▶ Start</button>
+          <button class="btn btn-ghost-y" id="btnReset">↺ Reset</button>
+        </div>
+
+        <p class="seq-status" id="seqStatus">// waiting to start…</p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════════════════ -->
+  <script>
+    /* ── EXERCISE C ── */
+    const card       = document.getElementById('animCard');
+    const btnForward = document.getElementById('btnForward');
+    const btnReverse = document.getElementById('btnReverse');
+    const consoleLog = document.getElementById('consoleLog');
+
+    function logToUI(msg) {
+      consoleLog.innerHTML = msg;
+      console.log(msg);           // also logs to the real browser console
+    }
+
+    function resetCard() {
+      card.classList.remove('play-forward', 'play-reverse');
+    }
+
+    btnForward.addEventListener('click', () => {
+      resetCard();
+      // force reflow so re-adding the class restarts animation
+      void card.offsetWidth;
+      card.classList.add('play-forward');
+      logToUI('▶ slideIn (forward) started…');
+    });
+
+    btnReverse.addEventListener('click', () => {
+      resetCard();
+      void card.offsetWidth;
+      card.classList.add('play-reverse');
+      logToUI('◀ slideIn (reverse) started…');
+    });
+
+    card.addEventListener('animationend', (e) => {
+      const dir = card.classList.contains('play-reverse') ? 'REVERSE' : 'FORWARD';
+      const msg = `✔ animationend fired — direction: ${dir} | duration: ${e.elapsedTime.toFixed(2)}s`;
+      logToUI(msg);
+    });
+
+
+    /* ── EXERCISE D ── */
+    const box1     = document.getElementById('box1');
+    const box2     = document.getElementById('box2');
+    const box3     = document.getElementById('box3');
+    const btnStart = document.getElementById('btnStart');
+    const btnReset = document.getElementById('btnReset');
+    const seqStatus = document.getElementById('seqStatus');
+
+    const boxes = [box1, box2, box3];
+
+    btnStart.addEventListener('click', () => {
+      btnStart.disabled = true;
+      seqStatus.className = 'seq-status';
+      seqStatus.textContent = '// animating sequence…';
+      boxes.forEach(b => b.classList.add('animate'));
+    });
+
+    // Listen on the last box (longest delay) to mark sequence done
+    box3.addEventListener('animationend', () => {
+      seqStatus.className = 'seq-status done';
+      seqStatus.textContent = '✔ sequence complete — all three boxes animated';
+    });
+
+    btnReset.addEventListener('click', () => {
+      boxes.forEach(b => {
+        b.classList.remove('animate');
+        void b.offsetWidth; // flush styles
+      });
+      btnStart.disabled = false;
+      seqStatus.className = 'seq-status';
+      seqStatus.textContent = '// waiting to start…';
+    });
+  </script>
+
+</body>
+</html>
